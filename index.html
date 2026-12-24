@@ -4,26 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Booking by itself</title>
+<style>
+body{font-family:Arial;background:#eef4ff;margin:0;padding:20px}
+.box{max-width:420px;margin:30px auto;background:white;padding:25px;border-radius:16px;box-shadow:0 4px 20px #ccc}
+h1{text-align:center;color:#1450b4}
+input,select{width:100%;padding:12px;margin:6px 0 14px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{width:100%;padding:14px;background:#1450b4;color:white;border:none;border-radius:8px;font-size:16px}
+</style>
 </head>
 <body>
+<div class="box">
 <h1>Book your time</h1>
 <p>Fill this form. The shop will confirm your booking.</p>
 <form onsubmit="return checkForm()">
-<label>Your name<br><input type="text" id="name" name="name"></label><br><br>
-<label>Phone number<br><input type="tel" id="phone" name="phone"></label><br><br>
-<label>Service<br><select name="service"><option>Haircut</option><option>Beard</option><option>Facial</option><option>Haircut + Beard</option></select></label><br><br>
-<label>Date<br><input type="date" name="date"></label><br><br>
-<label>Time<br><input type="time" name="time"></label><br><br>
+<label>Your name<input type="text" id="name" name="name"></label>
+<label>Phone number<input type="tel" id="phone" name="phone"></label>
+<label>Service<select name="service"><option>Haircut</option><option>Beard</option><option>Facial</option><option>Haircut + Beard</option></select></label>
+<label>Date<input type="date" name="date"></label>
+<label>Time<input type="time" name="time"></label>
 <button type="submit">Book now</button>
 </form>
+</div>
 <script>
-function checkForm() {
-  var name = document.getElementById("name").value;
-  var phone = document.getElementById("phone").value;
-  if (name == "") { alert("Please write your name"); return false; }
-  if (phone.length < 10) { alert("Please write correct phone number"); return false; }
-  alert("Booking request sent!");
-  return true;
+function checkForm(){
+var name=document.getElementById("name").value;
+var phone=document.getElementById("phone").value;
+if(name==""){alert("Please write your name");return false;}
+if(phone.length<10){alert("Please write correct phone number");return false;}
+alert("Booking request sent!");return true;
 }
 </script>
 </body>
