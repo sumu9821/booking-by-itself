@@ -1,25 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Booking by itself</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking by itself</title>
 </head>
 <body>
-  <h1>Book your time</h1>
-  <p>Fill this form. The shop will confirm your booking.</p>
-  <form>
-    <label>Your name<br><input type="text" name="name"></label><br><br>
-    <label>Phone number<br><input type="tel" name="phone"></label><br><br>
-    <label>Service<br>
-      <select name="service">
-        <option>Haircut</option><option>Beard</option>
-        <option>Facial</option><option>Haircut + Beard</option>
-      </select>
-    </label><br><br>
-    <label>Date<br><input type="date" name="date"></label><br><br>
-    <label>Time<br><input type="time" name="time"></label><br><br>
-    <button type="submit">Book now</button>
-  </form>
+<h1>Book your time</h1>
+<p>Fill this form. The shop will confirm your booking.</p>
+<form onsubmit="return checkForm()">
+<label>Your name<br><input type="text" id="name" name="name"></label><br><br>
+<label>Phone number<br><input type="tel" id="phone" name="phone"></label><br><br>
+<label>Service<br><select name="service"><option>Haircut</option><option>Beard</option><option>Facial</option><option>Haircut + Beard</option></select></label><br><br>
+<label>Date<br><input type="date" name="date"></label><br><br>
+<label>Time<br><input type="time" name="time"></label><br><br>
+<button type="submit">Book now</button>
+</form>
+<script>
+function checkForm() {
+  var name = document.getElementById("name").value;
+  var phone = document.getElementById("phone").value;
+  if (name == "") { alert("Please write your name"); return false; }
+  if (phone.length < 10) { alert("Please write correct phone number"); return false; }
+  alert("Booking request sent!");
+  return true;
+}
+</script>
 </body>
 </html>
