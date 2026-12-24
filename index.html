@@ -19,7 +19,12 @@ button{width:100%;padding:14px;background:#25D366;color:white;border:none;border
 <form onsubmit="return sendBooking()">
 <label>Your name<input type="text" id="name"></label>
 <label>Phone number<input type="tel" id="phone"></label>
-<label>Service<select id="service"><option>Haircut</option><option>Beard</option><option>Facial</option><option>Haircut + Beard</option></select></label>
+<label>Service<select id="service">
+<option>Haircut - ₹50</option>
+<option>Beard - ₹100</option>
+<option>Facial - ₹100</option>
+<option>Haircut + Beard - ₹100</option>
+</select></label>
 <label>Date<input type="date" id="date"></label>
 <label>Time<input type="time" id="time"></label>
 <button type="submit">Book on WhatsApp</button>
