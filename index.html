@@ -17,34 +17,45 @@ button{width:100%;padding:14px;background:#25D366;color:white;border:none;border
 <h1>Bijay Salon Shop</h1>
 <p style="text-align:center">Murali Ganj Bazar, near High School<br>Open 9 AM - 9 PM</p>
 <h2 style="text-align:center;color:#1450b4">Book your time</h2>
-<p>Fill this form. Booking will go to shop WhatsApp.</p>
-<form onsubmit="return sendBooking()">
+<form id="bookingForm">
 <label>Your name<input type="text" id="name"></label>
 <label>Phone number<input type="tel" id="phone"></label>
-<label>Service<select id="service">
-<option>Haircut - ₹50</option>
-<option>Beard - ₹100</option>
-<option>Facial - ₹100</option>
-<option>Haircut + Beard - ₹100</option>
-</select></label>
+<label>Service<select id="service"><option>Haircut - ₹50</option><option>Beard - ₹100</option><option>Facial - ₹100</option><option>Haircut + Beard - ₹100</option></select></label>
 <label>Date<input type="date" id="date"></label>
 <label>Time<input type="time" id="time"></label>
 <button type="submit">Book on WhatsApp</button>
 </form>
 </div>
-<script>
-function sendBooking(){
-var name=document.getElementById("name").value;
-var phone=document.getElementById("phone").value;
-var service=document.getElementById("service").value;
-var date=document.getElementById("date").value;
-var id="BBI-"+Math.floor(1000+Math.random()*9000);
-if(name==""){alert("Please write your name");return false;}
-if(phone.length<10){alert("Please write correct phone number");return false;}
-var msg="New booking - Booking by itself%0ABooking ID: "+id+"%0AName: "+name+"%0APhone: "+phone+"%0AService: "+service+"%0ADate: "+date+"%0ATime: "+time;
-window.open("https://wa.me/917908242803?text="+msg);
-return false;
-}
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyAzEB6NuG1kGSS3Oo_gc5UFUcX9wtgXwFU",
+  authDomain: "booking-by-itself.firebaseapp.com",
+  projectId: "booking-by-itself",
+  storageBucket: "booking-by-itself.firebasestorage.app",
+  messagingSenderId: "350342822649",
+  appId: "1:350342822649:web:5c5bfc10d049257d566928"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+document.getElementById("bookingForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  var name=document.getElementById("name").value;
+  var phone=document.getElementById("phone").value;
+  var service=document.getElementById("service").value;
+  var date=document.getElementById("date").value;
+  var time=document.getElementById("time").value;
+  if(name==""){alert("Please write your name");return;}
+  if(phone.length<10){alert("Please write correct phone number");return;}
+  var id="BBI-"+Math.floor(1000+Math.random()*9000);
+  try{
+    await addDoc(collection(db,"bookings"),{bookingId:id,name:name,phone:phone,service:service,date:date,time:time,createdAt:new Date().toISOString()});
+    alert("Booking saved! ID: "+id);
+  }catch(err){alert("Database error: "+err.message);}
+  var msg="New booking - Booking by itself%0ABooking ID: "+id+"%0AName: "+name+"%0APhone: "+phone+"%0AService: "+service+"%0ADate: "+date+"%0ATime: "+time;
+  window.open("https://wa.me/917908242803?text="+msg);
+});
 </script>
 </body>
 </html>
