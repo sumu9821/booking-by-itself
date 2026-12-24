@@ -9,16 +9,24 @@ body{font-family:Arial;background:#eef4ff;padding:20px}
 .box{max-width:700px;margin:auto;background:white;padding:25px;border-radius:16px}
 .card{border:1px solid #ddd;border-radius:10px;padding:15px;margin:10px 0}
 h1{color:#1450b4;text-align:center}
+input{width:100%;padding:12px;margin:6px 0 14px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+button{width:100%;padding:14px;background:#1450b4;color:white;border:none;border-radius:8px;font-size:16px}
 </style>
 </head>
 <body>
 <div class="box">
-<h1>All Bookings</h1>
-<div id="list">Loading...</div>
+<h1>Owner Login</h1>
+<div id="loginBox">
+<input type="email" id="email" placeholder="Owner email">
+<input type="password" id="password" placeholder="Password">
+<button id="loginBtn">Login</button>
+</div>
+<div id="list"></div>
 </div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 const firebaseConfig = {
   apiKey: "AIzaSyAzEB6NuG1kGSS3Oo_gc5UFUcX9wtgXwFU",
   authDomain: "booking-by-itself.firebaseapp.com",
@@ -29,13 +37,20 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-const snap = await getDocs(collection(db,"bookings"));
-let html="";
-snap.forEach(function(doc){
-  const b=doc.data();
-  html += "<div class='card'><b>"+b.bookingId+"</b><br>Name: "+b.name+"<br>Phone: "+b.phone+"<br>Service: "+b.service+"<br>Date: "+b.date+" Time: "+b.time+"</div>";
-});
-document.getElementById("list").innerHTML = html || "No bookings yet";
+const auth = getAuth(app);
+document.getElementById("loginBtn").onclick = async function(){
+  try{
+    await signInWithEmailAndPassword(auth, document.getElementById("email").value, document.getElementById("password").value);
+    document.getElementById("loginBox").style.display="none";
+    const snap = await getDocs(collection(db,"bookings"));
+    let html="<h1>All Bookings</h1>";
+    snap.forEach(function(doc){
+      const b=doc.data();
+      html += "<div class='card'><b>"+b.bookingId+"</b><br>Name: "+b.name+"<br>Phone: "+b.phone+"<br>Service: "+b.service+"<br>Date: "+b.date+" Time: "+b.time+"</div>";
+    });
+    document.getElementById("list").innerHTML = html;
+  }catch(e){alert("Login error: "+e.message);}
+};
 </script>
 </body>
 </html>
