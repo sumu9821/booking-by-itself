@@ -14,3 +14,8 @@ https://sumu9821.github.io/booking-by-itself/
 - JavaScript form checking
 - CSS design
 - WhatsApp booking with booking ID
+## Database and login done
+- Firebase Firestore bookings saving
+- Owner login dashboard
+- Security rules: customer can create, only owner can read
+Dashboard: https://sumu9821.github.io/booking-by-itself/dashboard.html
