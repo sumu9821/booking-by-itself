@@ -9,29 +9,34 @@ body{font-family:Arial;background:#eef4ff;margin:0;padding:20px}
 .box{max-width:420px;margin:30px auto;background:white;padding:25px;border-radius:16px;box-shadow:0 4px 20px #ccc}
 h1{text-align:center;color:#1450b4}
 input,select{width:100%;padding:12px;margin:6px 0 14px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-button{width:100%;padding:14px;background:#1450b4;color:white;border:none;border-radius:8px;font-size:16px}
+button{width:100%;padding:14px;background:#25D366;color:white;border:none;border-radius:8px;font-size:16px}
 </style>
 </head>
 <body>
 <div class="box">
 <h1>Book your time</h1>
-<p>Fill this form. The shop will confirm your booking.</p>
-<form onsubmit="return checkForm()">
-<label>Your name<input type="text" id="name" name="name"></label>
-<label>Phone number<input type="tel" id="phone" name="phone"></label>
-<label>Service<select name="service"><option>Haircut</option><option>Beard</option><option>Facial</option><option>Haircut + Beard</option></select></label>
-<label>Date<input type="date" name="date"></label>
-<label>Time<input type="time" name="time"></label>
-<button type="submit">Book now</button>
+<p>Fill this form. Booking will go to shop WhatsApp.</p>
+<form onsubmit="return sendBooking()">
+<label>Your name<input type="text" id="name"></label>
+<label>Phone number<input type="tel" id="phone"></label>
+<label>Service<select id="service"><option>Haircut</option><option>Beard</option><option>Facial</option><option>Haircut + Beard</option></select></label>
+<label>Date<input type="date" id="date"></label>
+<label>Time<input type="time" id="time"></label>
+<button type="submit">Book on WhatsApp</button>
 </form>
 </div>
 <script>
-function checkForm(){
+function sendBooking(){
 var name=document.getElementById("name").value;
 var phone=document.getElementById("phone").value;
+var service=document.getElementById("service").value;
+var date=document.getElementById("date").value;
+var time=document.getElementById("time").value;
 if(name==""){alert("Please write your name");return false;}
 if(phone.length<10){alert("Please write correct phone number");return false;}
-alert("Booking request sent!");return true;
+var msg="New booking - Booking by itself%0AName: "+name+"%0APhone: "+phone+"%0AService: "+service+"%0ADate: "+date+"%0ATime: "+time;
+window.open("https://wa.me/917908242803?text="+msg);
+return false;
 }
 </script>
 </body>
